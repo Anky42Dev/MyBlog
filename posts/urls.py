@@ -9,6 +9,7 @@ from .views import (
     create_category,
     post_search,
     posts_by_tag,
+    toggle_like
 )
 
 urlpatterns = [
@@ -21,6 +22,8 @@ urlpatterns = [
     path('categories/add/', create_category, name='create_category'),
     path('search/', post_search, name='post_search'),
     path('tag/<path:tag_slug>/', posts_by_tag, name='posts_by_tag'),
+    path('post/<int:pk>/like/', toggle_like, name='toggle_like'),
+
 
 
 ]

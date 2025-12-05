@@ -1,5 +1,6 @@
 from django.db import models
 from taggit.managers import TaggableManager
+from django.contrib.auth.models import User
 
 
 class Category(models.Model):
@@ -15,6 +16,7 @@ class Post(models.Model):
     pub_date = models.DateTimeField(auto_now_add=True)
     image = models.ImageField(upload_to='post_images/', blank=True, null=True)
     tags = TaggableManager(blank=True)
+    likes = models.ManyToManyField(User, related_name='liked_posts', blank=True)
 
     # Связь с категорией
     category = models.ForeignKey(

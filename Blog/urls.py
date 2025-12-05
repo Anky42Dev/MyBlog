@@ -1,13 +1,14 @@
 from django.contrib import admin
-from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 from posts.views import home
+from django.urls import path, include
 
 urlpatterns = [
     path('', home, name='home'),
     path('admin/', admin.site.urls),
     path('posts/', include('posts.urls')),
+    path('accounts/', include('accounts.urls')),
 ]
 
 if settings.DEBUG:

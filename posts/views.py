@@ -3,6 +3,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import CategoryForm, PostForm, CommentForm
 from .models import Category, Post
+from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from taggit.models import Tag
 
@@ -10,6 +11,16 @@ from taggit.models import Tag
 # ---------------------------
 # КАТЕГОРИИ
 # ---------------------------
+@login_required
+def toggle_like(request, pk):
+    post = get_object_or_404(Post, pk=pk)
+
+    if request.user in post.likes.all():
+        post.likes.remove(request.user)      # убираем лайк
+    else:
+        post.likes.add(request.user)         # ставим лайк
+
+    return redirect('post_detail', pk=pk)
 
 def create_category(request):
     if request.method == 'POST':
