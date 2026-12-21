@@ -1,0 +1,22 @@
+# Local secrets and generated data
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.sqlite3
+*.sqlite3-journal
+*.db
+media/
+staticfiles/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/
+*.iml
+.vscode/

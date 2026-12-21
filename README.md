@@ -24,12 +24,14 @@ Python, Django, Django Taggit, SQLite, HTML templates, Pillow.
 
 ## Getting started
 
-Use an isolated development environment and a new local database. Before migrating, configure a separate empty development database; do not use the committed database for a demo.
+Use an isolated development environment and a new local database. The SQLite database and uploads are local-only. Export a fresh development secret before running migrations. The first migration creates an empty database; use synthetic data.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+export DJANGO_SECRET_KEY="$(python -c 'from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())')"
+export DJANGO_DEBUG=1
 python manage.py migrate
 python manage.py runserver
 ```
